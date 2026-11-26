@@ -9,12 +9,14 @@ const (
 
 func buildSlog(level, format string, out Output) *slog.Logger {
 	opts := &slog.HandlerOptions{Level: parseLevel(level)}
+	var base slog.Handler
 	switch format {
 	case "text":
-		return slog.New(slog.NewTextHandler(out, opts))
+		base = slog.NewTextHandler(out, opts)
 	default:
-		return slog.New(slog.NewJSONHandler(out, opts))
+		base = slog.NewJSONHandler(out, opts)
 	}
+	return slog.New(&contextHandler{Handler: base})
 }
 
 func parseLevel(value string) slog.Leveler {

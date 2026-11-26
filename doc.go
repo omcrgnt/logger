@@ -9,6 +9,13 @@ Blank-import the use subpackage at the app composition root (not logger itself):
 
 	logger.Info(ctx, "started", "port", 8080)
 
+# Context attributes
+
+Attach attrs once with [With]; every later log that uses that ctx includes them:
+
+	ctx = logger.With(ctx, "correlation_id", id, "case_id", caseID)
+	logger.Info(ctx, "case start")
+
 logger/use registers [DefaultLog] and [DefaultStdout] via unique.MustAddReplaceable.
 Without logger/use, package funcs are no-op until the logger resource is wired (Inject sets active).
 
